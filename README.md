@@ -1,4 +1,4 @@
-# PlaySphere — Turf Booking Platform (Demo)
+# PlaySphere — Turf Booking Platform
 
 PlaySphere connects sports players in Chennai with turf owners: live slot availability, UPI checkout and one shared calendar for online and walk-in bookings.
 
