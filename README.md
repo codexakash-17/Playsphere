@@ -18,7 +18,8 @@ Bookings are saved in the visitor's own browser only (no backend yet). To reset 
 
 PlaySphere is an installable web app (PWA): it gets a home-screen icon, opens full screen and works offline.
 
-- **Android:** open the site in Chrome → tap **Install** (top bar), or ⋮ menu → **Install app** → Install.
+- **Android app (APK):** download https://codexakash-17.github.io/playsphere/download/PlaySphere.apk on the phone, open it and tap Install (allow "Install unknown apps" for your browser if asked). The app bundles the site and works offline.
+- **Android (from browser):** open the site in Chrome → tap **Install** (top bar), or ⋮ menu → **Install app** → Install.
 - **iPhone / iPad:** open the site in Safari → **Share** → **Add to Home Screen** → Add.
 
 Live site: https://codexakash-17.github.io/playsphere/
