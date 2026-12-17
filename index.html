@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F3D2B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PlaySphere">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>PlaySphere</title>
 <meta name="claude:search" content="A working prototype of a sports turf booking marketplace with a player website, a turf owner dashboard and an admin console. Players search turfs, pick live slots on a colour-coded calendar and pay by UPI; owners add offline bookings on the same calendar. Dark navy and green sports-tech look, like a booking app such as Playo or BookMyShow for turfs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,19 +52,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:40;background:rgba(31,61,43,.97);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #2d5340}
+.top{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top);background:rgba(31,61,43,.97);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #2d5340}
 .tin{display:flex;align-items:center;gap:20px;min-height:68px;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font-family:Sora,system-ui,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}.logo small{font-weight:600;color:#c4b5fd}
 #nav{display:flex;gap:4px;flex:1;overflow-x:auto}#nav a{flex:none;padding:10px 14px;border-radius:10px;color:#dfe6d8;font-weight:500;white-space:nowrap;font-size:15px}#nav a:hover{color:#fff;background:#2a5139}#nav a.on{color:#fff;background:#2d5a40;box-shadow:inset 0 -2px 0 var(--p)}
 .tright{display:flex;align-items:center;gap:10px;margin-left:auto}
 .seg{display:flex;background:#17301f;border-radius:12px;padding:4px;gap:2px}.seg a,.seg button{padding:7px 12px;border-radius:9px;font-size:13px;font-weight:600;color:#bccbb8;border:0;background:none;cursor:pointer;white-space:nowrap}.seg a.on,.seg button.on{background:var(--p);color:#fff}
+.instbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;border:0;background:var(--p);color:#fff;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .iconbtn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#17301f;color:#fff}.iconbtn b{position:absolute;top:6px;right:6px;min-width:17px;height:17px;border-radius:9px;background:var(--o);font-size:11px;display:grid;place-items:center;padding:0 4px}.iconbtn b:empty{display:none}
 @media(max-width:860px){.tin{flex-wrap:wrap;gap:8px 12px;padding-top:10px}#nav{order:3;flex-basis:100%;padding-bottom:8px}.seg span{display:none}}
 </style>
 <header class="top"><div class="tin">
 <a href="#home" class="logo" aria-label="PlaySphere home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3cf5a"/><stop offset="1" stop-color="#5f9a2e"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="url(#lg)"/><path d="M3.2 27.5C10 22.4 30 22.4 36.8 27.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16.2 9.6c0-1.2 1.3-1.9 2.3-1.3l8.4 5.1c1 .6 1 2 0 2.6l-8.4 5.1c-1 .6-2.3-.1-2.3-1.3z" fill="#fff"/><path d="M8 32.4c3.6-1.9 7.6-2.8 12-2.8s8.4.9 12 2.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg><span id="brand">PlaySphere</span><small id="brandsub"></small></a>
 <nav id="nav" aria-label="Main"></nav>
-<div class="tright"><div class="seg" role="tablist" aria-label="Demo view"><a href="#home" data-r="p">Player</a><a href="#owner" data-r="o">Owner</a><a href="#admin" data-r="a">Admin</a></div><a href="#profile" class="iconbtn" id="bell" aria-label="Notifications"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="bn"></b></a></div>
+<div class="tright"><button class="instbtn" id="inst" data-act="install" hidden><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Install</button><div class="seg" role="tablist" aria-label="Demo view"><a href="#home" data-r="p">Player</a><a href="#owner" data-r="o">Owner</a><a href="#admin" data-r="a">Admin</a></div><a href="#profile" class="iconbtn" id="bell" aria-label="Notifications"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b id="bn"></b></a></div>
 </div></header>
 
 <style>
@@ -101,7 +110,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
 .mwrap{position:fixed;inset:0;z-index:80;background:rgba(5,10,20,.6);display:grid;place-items:center;padding:16px}.mwrap[hidden]{display:none}
 .mbox{background:var(--s);border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px;box-shadow:0 30px 80px -20px #000;animation:pop .2s ease}
 @keyframes pop{from{transform:scale(.96);opacity:0}}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:grid;gap:8px;width:min(92vw,440px)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:grid;gap:8px;width:min(92vw,440px)}
 .tst{background:var(--nv);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 20px 40px -16px #000;font-size:15px;display:flex;gap:10px;align-items:flex-start;border-left:4px solid var(--g2)}.tst.err{border-left-color:var(--r)}.tst.o{border-left-color:var(--o)}
 /* charts */
 .cols{display:flex;align-items:flex-end;gap:6px;height:220px;padding-top:26px}.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
@@ -145,7 +154,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
 .per{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--mut)}
 .sum dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0}.sum dt{color:var(--mut)}.sum dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}.sum .tot{border-top:1px dashed var(--ln);padding-top:12px;margin-top:6px;font-family:Sora,system-ui,sans-serif;font-size:20px}
 .durs{display:flex;gap:8px}.durs button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--ln);background:var(--s);font-weight:600;cursor:pointer}.durs button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
-.mbar{display:none}@media(max-width:960px){.mbar{display:flex;position:sticky;bottom:0;z-index:30;background:var(--s);border-top:1px solid var(--ln);padding:12px max(4vw,16px);justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -10px 30px -20px #000}}
+.mbar{display:none}@media(max-width:960px){.mbar{display:flex;position:sticky;bottom:0;z-index:30;background:var(--s);border-top:1px solid var(--ln);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -10px 30px -20px #000}}
 /* checkout */
 .ring{--p:100;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--o) calc(var(--p)*1%),var(--s2) 0);display:grid;place-items:center;flex:none}.ring span{width:66px;height:66px;border-radius:50%;background:var(--s);display:grid;place-items:center;font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:20px}
 .pm{display:grid;gap:10px}.pm label{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ln);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:600;min-height:56px}.pm label:has(input:checked){border-color:var(--p);background:var(--ps)}.pm .lg{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;flex:none}
@@ -340,6 +349,7 @@ V.home=()=>{const feat=TURFS.filter(t=>t.featured).slice(0,3);const offT=TURFS.f
  <div class="grid g3">${offT.slice(0,6).map(t=>{const o=offOf(t);return `<a href="#book-${t.id}" class="row" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px;flex-wrap:nowrap"><div style="width:84px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;flex:none">${art(t,1)}</div><div><b>${esc(t.name)}</b><div class="sm" style="color:#ffedd5">${hL(o.from)} – ${hL(o.to)} daily</div><div><b style="font-family:Sora,system-ui,sans-serif;font-size:18px">${inr(t.price*(1-o.pct/100))}</b> <s style="opacity:.7">${inr(t.price)}</s> <span class="tag" style="background:#fff;color:#9a3412">${o.pct}% off</span></div></div></a>`}).join('')}</div></div></section>
  <section class="band"><div class="wrap"><div class="sec-h"><h2>How it works</h2></div><div class="grid g4">${[['search','Search nearby','Pick your sport, area and date to see turfs with open slots.'],['cal','Pick a live slot','Green is free, orange is discounted. Booked slots are already locked.'],['bolt','Pay with UPI','Your slot is held for '+CFG.hold+' seconds while you approve the payment.'],['ball','Show up and play','Show the QR booking pass at the gate. Reminders arrive before kick-off.']].map(([i,h,p])=>`<div class="card"><div style="width:48px;height:48px;border-radius:14px;background:var(--gs);color:var(--g);display:grid;place-items:center;margin-bottom:14px">${ico(i,24)}</div><h3>${h}</h3><p class="mut sm" style="margin:0">${p}</p></div>`).join('')}</div></div></section>
  <section class="band" style="background:var(--s2)"><div class="wrap"><div class="sec-h"><div><h2>What players say</h2><p class="mut xs">Sample testimonials for the prototype — replace with real reviews before launch.</p></div></div><div class="grid g3">${[['Booked a 9 PM slot from the office cab and paid by GPay before I reached home. No more calling five turfs.','Karthik R','Weekly 6-a-side, Velachery'],['The orange off-peak slots are perfect for our college team — we play Saturday afternoons at 25% less.','Priya S','Cricket team captain, Anna Nagar'],['I like that the slot I pick is held while I pay. Earlier we lost slots to walk-ins all the time.','Mohammed Irfan','Football, T. Nagar']].map(([q,n,r])=>`<figure class="card" style="margin:0"><div class="rt" style="margin-bottom:10px">${ico('star',16).repeat(5)}</div><blockquote style="margin:0 0 14px;font-size:16px">“${q}”</blockquote><figcaption class="row g8"><span class="av">${n[0]}</span><span><b>${n}</b><br><span class="mut sm">${r}</span></span></figcaption></figure>`).join('')}</div></div></section>
+ ${standalone?'':`<section class="band" style="padding-bottom:0"><div class="wrap"><div class="card row sb" style="padding:clamp(22px,3vw,36px);border-color:var(--p)"><div class="row" style="flex-wrap:nowrap;gap:18px;max-width:640px"><img src="icons/icon-192.png" alt="" width="72" height="72" style="border-radius:18px;flex:none" onerror="this.remove()"><div><h2 style="margin-bottom:6px">Get the PlaySphere app</h2><p class="mut" style="margin:0">Install it on your phone in seconds. It opens full screen from your home screen, works on Android and iPhone, and needs no app store.</p></div></div><div class="row g8"><button class="btn pri" data-act="install">Install on Android</button><button class="btn ghost" data-act="iosinfo">Install on iPhone</button></div></div></div></section>`}
  <section class="band"><div class="wrap"><div class="card row sb" style="background:var(--nv);color:#fff;border:0;padding:clamp(24px,4vw,44px)"><div style="max-width:560px"><h2 style="color:#fff">Own a turf? Fill your empty hours.</h2><p style="color:#E8DCC4;margin:0">Online, phone and walk-in bookings on one live calendar — so a slot sold at the counter disappears from the app instantly. Plans from ${inr(CFG.basic)}/month.</p></div><a class="btn pri lg" href="#owner">Open owner dashboard</a></div></div></section>`)};
 
 V.explore=()=>{const fac=[...new Set(TURFS.flatMap(t=>t.fac))];
@@ -665,6 +675,23 @@ document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.form;if(!k)r
  if(k==='osettings')toast('Settings saved');
  if(k==='cfg'){for(const [n,v] of d.entries())CFG[n]=Math.max(0,+v);CFG.hold=Math.max(15,CFG.hold);S.cfg=Object.assign({},CFG);save();toast('Platform settings saved — prices update everywhere');re()}
  if(k==='offer'){const o={code:d.get('code').trim().toUpperCase(),desc:d.get('desc').trim(),type:d.get('type'),v:+d.get('v'),max:500};if(OFFERS.find(x=>x.code===o.code)){toast('Code already exists','err');return}OFFERS.push(o);S.offers.push(o);save();toast('Offer '+o.code+' is live');re()}});
+
+/* ---------- installable app (PWA) ---------- */
+let instEvt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const framed=(()=>{try{return window.top!==window}catch(x){return true}})();
+const instUI=()=>{const b=$('#inst');if(b)b.hidden=standalone||framed||!(instEvt||isIOS)};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
+addEventListener('appinstalled',()=>{instEvt=null;instUI();toast('PlaySphere installed — open it from your home screen')});
+if('serviceWorker' in navigator&&!framed&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const iosSteps=()=>modal(`<h2>Install on iPhone</h2><ol style="padding-left:20px;display:grid;gap:12px;margin:14px 0 18px"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up) at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The PlaySphere icon appears on your home screen.</li></ol><button class="btn pri" data-act="close">Got it</button>`);
+A.iosinfo=iosSteps;
+A.install=()=>{if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;instUI()});return}
+ if(isIOS)return iosSteps();
+ if(standalone)return toast('You are already using the installed app');
+ modal(`<h2>Install on Android</h2><ol style="padding-left:20px;display:grid;gap:12px;margin:14px 0 18px"><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b>. PlaySphere appears in your app drawer and home screen.</li></ol>${framed?'<p class="xs mut">This preview can’t be installed. Open the GitHub Pages link in Chrome instead.</p>':''}<button class="btn pri" data-act="close">Got it</button>`)};
+instUI();
 addEventListener('hashchange',go);go();
 let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(x){}
 }

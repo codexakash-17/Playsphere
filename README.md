@@ -14,6 +14,15 @@ Demo logins are pre-filled. Player OTP: `1234`.
 
 Bookings are saved in the visitor's own browser only (no backend yet). To reset the demo, clear the site's data in the browser.
 
+## Install as an app (Android and iPhone)
+
+PlaySphere is an installable web app (PWA): it gets a home-screen icon, opens full screen and works offline.
+
+- **Android:** open the site in Chrome → tap **Install** (top bar), or ⋮ menu → **Install app** → Install.
+- **iPhone / iPad:** open the site in Safari → **Share** → **Add to Home Screen** → Add.
+
+Live site: https://codexakash-17.github.io/playsphere/
+
 ## Run it
 
 It is a single file. Open `index.html` in a browser, or host it with GitHub Pages:
